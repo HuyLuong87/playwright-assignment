@@ -1,15 +1,16 @@
 import { Page, Locator } from '@playwright/test';
+
 import { BasePage } from '../../pages/BasePage';
 
 export class CheckoutPage extends BasePage {
-  readonly firstNameInput: Locator;
-  readonly lastNameInput: Locator;
-  readonly postalCodeInput: Locator;
-  readonly continueButton: Locator;
-  readonly finishButton: Locator;
-  readonly cartItem: Locator;
-  readonly completeHeader: Locator;
-  readonly completeText: Locator;
+  public readonly firstNameInput: Locator;
+  public readonly lastNameInput: Locator;
+  public readonly postalCodeInput: Locator;
+  public readonly continueButton: Locator;
+  public readonly finishButton: Locator;
+  public readonly cartItem: Locator;
+  public readonly completeHeader: Locator;
+  public readonly completeText: Locator;
 
   constructor(page: Page) {
     super(page);

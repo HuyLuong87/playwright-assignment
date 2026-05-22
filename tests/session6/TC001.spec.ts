@@ -18,13 +18,13 @@ test('TC001 - Emulate iPhone 13 and screenshot Eiffel Tower in OpenStreetMap', a
   await page.goto('https://www.openstreetmap.org');
   await page.waitForLoadState('networkidle');
 
+  // Accept cookie banner if present
   try {
     const acceptButton = page.locator('button:has-text("Accept"), button:has-text("OK"), button:has-text("Agree")');
     if (await acceptButton.first().isVisible({ timeout: 3000 })) {
       await acceptButton.first().click();
     }
   } catch (error) {
-    // Continue if no cookie banner
   }
 
   await page.locator('.leaflet-container').waitFor({ state: 'visible' });

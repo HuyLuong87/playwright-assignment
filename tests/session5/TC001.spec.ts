@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage';
+
+import { LoginPage } from '../pages/LoginPage';
 
 test('TC001 - Verify error message appear when login with invalid user', async ({ page }) => {
   const loginPage = new LoginPage(page);

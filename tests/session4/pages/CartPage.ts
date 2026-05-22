@@ -1,9 +1,10 @@
 import { Page, Locator } from '@playwright/test';
+
 import { BasePage } from '../../pages/BasePage';
 
 export class CartPage extends BasePage {
-  readonly cartItem: Locator;
-  readonly checkoutButton: Locator;
+  public readonly cartItem: Locator;
+  public readonly checkoutButton: Locator;
 
   constructor(page: Page) {
     super(page);

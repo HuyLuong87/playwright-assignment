@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../session5/pages/LoginPage';
+
+import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from './pages/InventoryPage';
 
 test('TC001 - Verify sort by price', async ({ page }) => {

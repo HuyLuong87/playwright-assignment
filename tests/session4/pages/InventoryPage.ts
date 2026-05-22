@@ -1,13 +1,14 @@
 import { Page, Locator } from '@playwright/test';
+
 import { BasePage } from '../../pages/BasePage';
 
 export class InventoryPage extends BasePage {
-  readonly title: Locator;
-  readonly sortContainer: Locator;
-  readonly itemPrices: Locator;
-  readonly cartBadge: Locator;
-  readonly cartLink: Locator;
-  readonly firstItemAddButton: Locator;
+  public readonly title: Locator;
+  public readonly sortContainer: Locator;
+  public readonly itemPrices: Locator;
+  public readonly cartBadge: Locator;
+  public readonly cartLink: Locator;
+  public readonly firstItemAddButton: Locator;
 
   constructor(page: Page) {
     super(page);

@@ -1,11 +1,12 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { BasePage } from '../../pages/BasePage';
+
+import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
-  readonly usernameInput: Locator;
-  readonly passwordInput: Locator;
-  readonly loginButton: Locator;
-  readonly errorMessage: Locator;
+  public readonly usernameInput: Locator;
+  public readonly passwordInput: Locator;
+  public readonly loginButton: Locator;
+  public readonly errorMessage: Locator;
 
   constructor(page: Page) {
     super(page);
