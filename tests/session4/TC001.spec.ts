@@ -1,25 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../session5/pages/LoginPage';
+import { InventoryPage } from './pages/InventoryPage';
 
 test('TC001 - Verify sort by price', async ({ page }) => {
-  // Login to SauceDemo
-  await page.goto('https://www.saucedemo.com/');
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  const loginPage = new LoginPage(page);
+  const inventoryPage = new InventoryPage(page);
 
-  // Validate the "Products" title is visible
-  await expect(page.locator('.title')).toHaveText('Products');
+  await loginPage.goto('https://www.saucedemo.com/');
+  await loginPage.login('standard_user', 'secret_sauce');
 
-  // Select sort by price (low to high)
-  await page.selectOption('.product_sort_container', 'lohi');
+  await expect(inventoryPage.title).toHaveText('Products');
 
-  // Validate the sort works correctly
-  const priceElements = page.locator('.inventory_item_price');
-  const prices = await priceElements.allTextContents();
-  const priceNumbers = prices.map(price => parseFloat(price.replace('$', '')));
-  const sortedPrices = [...priceNumbers].sort((a, b) => a - b);
+  await inventoryPage.selectSort('lohi');
 
-  // Check if sorted and log messages
+  const priceNumbers = await inventoryPage.getPrices();
+
   let isSorted = true;
   for (let i = 0; i < priceNumbers.length - 1; i++) {
     if (priceNumbers[i] > priceNumbers[i + 1]) {

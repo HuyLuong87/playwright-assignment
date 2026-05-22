@@ -3,7 +3,6 @@ import { test, expect } from '@playwright/test';
 test('TC004 - DELETE Method: Delete user', async ({ page }) => {
   let userId: string;
 
-  // First, create a user to get userId for deletion
   const createResponse = await page.evaluate(async () => {
     const response = await fetch('https://reqres.in/api/users', {
       method: 'POST',
@@ -22,11 +21,9 @@ test('TC004 - DELETE Method: Delete user', async ({ page }) => {
     };
   });
 
-  // Extract userId from creation response
   userId = createResponse.data.id;
   console.log('User created with ID for deletion:', userId);
 
-  // Step 1: DELETE API: https://reqres.in/api/users + userId
   const apiResponse = await page.evaluate(async (id) => {
     const response = await fetch(`https://reqres.in/api/users/${id}`, {
       method: 'DELETE',
@@ -43,7 +40,6 @@ test('TC004 - DELETE Method: Delete user', async ({ page }) => {
   console.log('Actual response status:', apiResponse.status);
   console.log('Response status text:', apiResponse.statusText);
   
-  // Step 2: Check response status - should be 204
   expect(apiResponse.status).toBe(204);
   console.log('Response status verified: 204 (No Content)');
   

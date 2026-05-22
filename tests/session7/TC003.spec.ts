@@ -3,7 +3,6 @@ import { test, expect } from '@playwright/test';
 test('TC003 - PUT Method: Update user', async ({ page }) => {
   let userId: string;
 
-  // First, create a user to get userId (similar to TC002)
   const createResponse = await page.evaluate(async () => {
     const response = await fetch('https://reqres.in/api/users', {
       method: 'POST',
@@ -22,11 +21,9 @@ test('TC003 - PUT Method: Update user', async ({ page }) => {
     };
   });
 
-  // Extract userId from creation response
   userId = createResponse.data.id;
   console.log('User created with ID:', userId);
 
-  // Step 1: PUT API: https://reqres.in/api/users + userId with updated data
   const apiResponse = await page.evaluate(async (id) => {
     const response = await fetch(`https://reqres.in/api/users/${id}`, {
       method: 'PUT',
@@ -48,16 +45,13 @@ test('TC003 - PUT Method: Update user', async ({ page }) => {
   console.log('Actual response status:', apiResponse.status);
   console.log('Response body:', apiResponse.data);
   
-  // Step 2: Check response status - should be 200
   expect(apiResponse.status).toBe(200);
   console.log('Response status verified: 200');
 
-  // Step 3: Check response data - should contain "doctor"
   const responseText = JSON.stringify(apiResponse.data);
   expect(responseText).toContain('doctor');
   console.log('Response data verified: Contains "doctor"');
 
-  // Additional validations
   expect(apiResponse.data).toHaveProperty('name', 'Lam');
   expect(apiResponse.data).toHaveProperty('job', 'doctor');
   expect(apiResponse.data).toHaveProperty('updatedAt');

@@ -1,43 +1,43 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from '../../pages/BasePage';
 
-export class LoginPage {
-  readonly page: Page;
+export class LoginPage extends BasePage {
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.usernameInput = page.locator('#user-name');
     this.passwordInput = page.locator('#password');
     this.loginButton = page.locator('#login-button');
     this.errorMessage = page.locator('[data-test="error"]');
   }
 
-  async goto(url: string = 'https://www.saucedemo.com/inventory.html') {
+  public async goto(url: string = 'https://www.saucedemo.com/inventory.html') {
     await this.page.goto(url);
   }
 
-  async enterUsername(username: string) {
+  public async enterUsername(username: string) {
     await this.usernameInput.fill(username);
   }
 
-  async enterPassword(password: string) {
+  public async enterPassword(password: string) {
     await this.passwordInput.fill(password);
   }
 
-  async clickLogin() {
+  public async clickLogin() {
     await this.loginButton.click();
   }
 
-  async login(username: string, password: string) {
+  public async login(username: string, password: string) {
     await this.enterUsername(username);
     await this.enterPassword(password);
     await this.clickLogin();
   }
 
-  async assertErrorMessage(expectedMessage: string) {
+  public async assertErrorMessage(expectedMessage: string) {
     await expect(this.errorMessage).toBeVisible();
     await expect(this.errorMessage).toHaveText(expectedMessage);
   }

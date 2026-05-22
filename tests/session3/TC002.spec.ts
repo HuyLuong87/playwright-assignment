@@ -10,7 +10,6 @@ test('TC002 - Verify Drag and Drop', async ({ page }) => {
   const columnA = page.locator('#column-a');
   const columnB = page.locator('#column-b');
 
-  // Use dragTo method
   await columnA.dragTo(columnB);
 
 });
